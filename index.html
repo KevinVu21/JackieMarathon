@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Road to Houston — 28-Week Marathon Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0F1D30;
+    --paper:#F5F6F2;
+    --signal:#D93425;
+    --sky:#3D7EA6;
+    --sky-tint:#DCE9F1;
+    --slate:#5A6472;
+    --line:#D8DBD4;
+    --phase1:#3D7EA6;
+    --phase2:#2E8B6E;
+    --phase3:#D93425;
+    --phase4:#0F1D30;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Archivo',sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  .display{font-family:'Anton',sans-serif;letter-spacing:0.01em;}
+
+  /* ---------- HERO: race bib ---------- */
+  header{
+    background:var(--ink);
+    color:var(--paper);
+    padding:0 0 64px;
+  }
+  .bib{
+    max-width:960px;
+    margin:0 auto;
+    padding:40px 24px 0;
+  }
+  .bib-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    border-bottom:2px solid rgba(245,246,242,0.25);
+    padding-bottom:14px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    gap:12px;
+    flex-wrap:wrap;
+  }
+  .bib-top .race{color:var(--paper);}
+  .bib-top .date{color:#9FB4C9;}
+  .bib h1{
+    font-family:'Anton',sans-serif;
+    font-size:clamp(64px,14vw,168px);
+    line-height:0.95;
+    text-transform:uppercase;
+    margin:28px 0 8px;
+  }
+  .bib h1 .goal{color:var(--signal);display:block;}
+  .bib .sub{
+    font-size:17px;
+    color:#B9C6D4;
+    max-width:560px;
+    margin-top:12px;
+  }
+  .bib-stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:1px;
+    background:rgba(245,246,242,0.25);
+    border:1px solid rgba(245,246,242,0.25);
+    margin-top:36px;
+  }
+  .bib-stat{
+    background:var(--ink);
+    padding:16px 18px;
+  }
+  .bib-stat .num{
+    font-family:'Anton',sans-serif;
+    font-size:32px;
+    line-height:1;
+  }
+  .bib-stat .lbl{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:#9FB4C9;
+    margin-top:6px;
+  }
+
+  /* ---------- SKYLINE (signature) ---------- */
+  .skyline-wrap{
+    max-width:960px;
+    margin:-32px auto 0;
+    padding:0 24px;
+  }
+  .skyline-card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:24px 24px 12px;
+    box-shadow:0 12px 32px rgba(15,29,48,0.10);
+  }
+  .skyline-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-bottom:18px;
+  }
+  .skyline-head h2{
+    font-family:'Anton',sans-serif;
+    font-size:20px;
+    text-transform:uppercase;
+    letter-spacing:0.02em;
+  }
+  .skyline-head .hint{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    color:var(--slate);
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+  }
+  .skyline{
+    display:flex;
+    align-items:flex-end;
+    gap:3px;
+    height:150px;
+    border-bottom:2px solid var(--ink);
+    padding-bottom:0;
+  }
+  .skyline button{
+    flex:1;
+    border:none;
+    cursor:pointer;
+    border-radius:2px 2px 0 0;
+    min-width:6px;
+    padding:0;
+    transition:transform .12s ease, filter .12s ease;
+    position:relative;
+  }
+  .skyline button:hover,.skyline button:focus-visible{
+    transform:translateY(-4px);
+    filter:brightness(1.15);
+    outline:2px solid var(--ink);
+    outline-offset:2px;
+  }
+  .skyline button .tip{
+    position:absolute;
+    bottom:calc(100% + 8px);
+    left:50%;
+    transform:translateX(-50%);
+    background:var(--ink);
+    color:var(--paper);
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10px;
+    padding:3px 7px;
+    border-radius:3px;
+    white-space:nowrap;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .12s ease;
+    z-index:5;
+  }
+  .skyline button:hover .tip,.skyline button:focus-visible .tip{opacity:1;}
+  .skyline-legend{
+    display:flex;
+    gap:18px;
+    flex-wrap:wrap;
+    padding:12px 0 8px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--slate);
+  }
+  .skyline-legend span{display:flex;align-items:center;gap:6px;}
+  .dot{width:10px;height:10px;border-radius:2px;display:inline-block;}
+
+  /* ---------- SHARED SECTION LAYOUT ---------- */
+  main{max-width:960px;margin:0 auto;padding:56px 24px 80px;}
+  section{margin-bottom:64px;}
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--signal);
+    margin-bottom:8px;
+  }
+  section > h2{
+    font-family:'Anton',sans-serif;
+    font-size:clamp(28px,4vw,40px);
+    text-transform:uppercase;
+    margin-bottom:16px;
+  }
+  section > p.lede{max-width:640px;color:var(--slate);margin-bottom:24px;}
+
+  /* ---------- PACE BAND ---------- */
+  .pace-band{
+    border:1px solid var(--line);
+    border-radius:6px;
+    overflow:hidden;
+    background:#fff;
+  }
+  .pace-row{
+    display:grid;
+    grid-template-columns:170px 130px 1fr;
+    border-bottom:1px solid var(--line);
+    font-size:14px;
+  }
+  .pace-row:last-child{border-bottom:none;}
+  .pace-row.head{
+    background:var(--ink);
+    color:var(--paper);
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+  }
+  .pace-row > div{padding:12px 16px;}
+  .pace-row .pace{font-family:'IBM Plex Mono',monospace;font-weight:600;}
+  .pace-row .name{font-weight:600;}
+  .pace-row .use{color:var(--slate);font-size:13.5px;}
+
+  /* ---------- RULES / NOTES ---------- */
+  .rules{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:16px;
+  }
+  .rule{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:20px;
+  }
+  .rule h3{
+    font-size:15px;
+    font-weight:700;
+    margin-bottom:6px;
+  }
+  .rule p{font-size:14px;color:var(--slate);}
+
+  /* ---------- PHASES + WEEK CARDS ---------- */
+  .phase-header{
+    display:flex;
+    align-items:baseline;
+    gap:14px;
+    margin:48px 0 6px;
+    flex-wrap:wrap;
+  }
+  .phase-header .tag{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:#fff;
+    padding:4px 10px;
+    border-radius:3px;
+  }
+  .phase-header h3{
+    font-family:'Anton',sans-serif;
+    font-size:26px;
+    text-transform:uppercase;
+  }
+  .phase-desc{color:var(--slate);max-width:640px;margin-bottom:20px;font-size:15px;}
+
+  .week{
+    background:#fff;
+    border:1px solid var(--line);
+    border-left:5px solid var(--sky);
+    border-radius:6px;
+    margin-bottom:14px;
+    overflow:hidden;
+    scroll-margin-top:16px;
+  }
+  .week-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    padding:14px 18px;
+    flex-wrap:wrap;
+    border-bottom:1px solid var(--line);
+  }
+  .week-head .left{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;}
+  .week-head .wk{
+    font-family:'Anton',sans-serif;
+    font-size:20px;
+    text-transform:uppercase;
+  }
+  .week-head .dates{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    color:var(--slate);
+    letter-spacing:0.04em;
+  }
+  .week-head .badge{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    padding:3px 8px;
+    border-radius:3px;
+    background:var(--sky-tint);
+    color:var(--sky);
+    font-weight:600;
+  }
+  .week-head .total{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;
+    font-weight:600;
+  }
+  .day-grid{
+    display:grid;
+    grid-template-columns:repeat(7,1fr);
+  }
+  .day{
+    padding:12px 12px 14px;
+    border-right:1px solid var(--line);
+    min-height:86px;
+  }
+  .day:last-child{border-right:none;}
+  .day .dow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--slate);
+    margin-bottom:6px;
+  }
+  .day .task{font-size:13px;font-weight:500;}
+  .day.rest .task{color:#A6ADB6;font-weight:400;}
+  .day.long{background:var(--sky-tint);}
+  .day.quality .task{color:var(--signal);}
+  .day.race{background:var(--signal);color:#fff;}
+  .day.race .dow{color:rgba(255,255,255,0.75);}
+  .day.race .task{color:#fff;font-weight:700;}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:var(--ink);
+    color:#9FB4C9;
+    padding:40px 24px;
+    text-align:center;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    letter-spacing:0.08em;
+  }
+  footer .big{
+    font-family:'Anton',sans-serif;
+    color:var(--paper);
+    font-size:28px;
+    text-transform:uppercase;
+    letter-spacing:0.02em;
+    margin-bottom:8px;
+  }
+
+  @media (max-width:760px){
+    .bib-stats{grid-template-columns:repeat(2,1fr);}
+    .day-grid{grid-template-columns:1fr;}
+    .day{
+      display:flex;
+      align-items:baseline;
+      gap:12px;
+      min-height:0;
+      border-right:none;
+      border-bottom:1px solid var(--line);
+      padding:10px 16px;
+    }
+    .day:last-child{border-bottom:none;}
+    .day .dow{margin-bottom:0;width:34px;flex-shrink:0;}
+    .rules{grid-template-columns:1fr;}
+    .pace-row{grid-template-columns:120px 110px 1fr;font-size:13px;}
+    .pace-row > div{padding:10px 10px;}
+    .skyline{height:110px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    .skyline button{transition:none;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bib">
+    <div class="bib-top">
+      <span class="race">Houston Marathon</span>
+      <span class="date">Sun · Jan 17 · 2027 · 7:00 AM</span>
+    </div>
+    <h1>Road to Houston<span class="goal">Sub 4:25</span></h1>
+    <p class="sub">A 28-week plan built for a restart: six weeks to fall back in love with running, then a patient climb to 26.2 at 10:06 per mile.</p>
+    <div class="bib-stats">
+      <div class="bib-stat"><div class="num">196</div><div class="lbl">Days to go</div></div>
+      <div class="bib-stat"><div class="num">28</div><div class="lbl">Weeks</div></div>
+      <div class="bib-stat"><div class="num">10:06</div><div class="lbl">Goal pace /mi</div></div>
+      <div class="bib-stat"><div class="num">20</div><div class="lbl">Longest run (mi)</div></div>
+    </div>
+  </div>
+</header>
+
+<div class="skyline-wrap">
+  <div class="skyline-card">
+    <div class="skyline-head">
+      <h2>The Mileage Skyline</h2>
+      <span class="hint">Tap a week to jump to it</span>
+    </div>
+    <div class="skyline" id="skyline" aria-label="Weekly mileage chart and navigation"></div>
+    <div class="skyline-legend">
+      <span><i class="dot" style="background:var(--phase1)"></i>Restart</span>
+      <span><i class="dot" style="background:var(--phase2)"></i>Base</span>
+      <span><i class="dot" style="background:var(--phase3)"></i>Build</span>
+      <span><i class="dot" style="background:var(--phase4)"></i>Peak &amp; Taper</span>
+    </div>
+  </div>
+</div>
+
+<main>
+
+  <section id="paces">
+    <div class="eyebrow">Know your speeds</div>
+    <h2>The Pace Band</h2>
+    <p class="lede">Almost everything in this plan is easy running — that's what builds the engine. Save the fast stuff for the days that call for it.</p>
+    <div class="pace-band">
+      <div class="pace-row head"><div>Effort</div><div>Pace /mi</div><div>Where it shows up</div></div>
+      <div class="pace-row"><div class="name">Easy</div><div class="pace">11:15–12:00</div><div class="use">Most weekday runs. Fully conversational — if she can't chat, slow down.</div></div>
+      <div class="pace-row"><div class="name">Long run</div><div class="pace">11:00–11:45</div><div class="use">Sundays. Comfortable and patient; the distance is the workout.</div></div>
+      <div class="pace-row"><div class="name">Marathon pace (MP)</div><div class="pace">10:06</div><div class="use">Race rehearsal segments from week 19 onward.</div></div>
+      <div class="pace-row"><div class="name">Tempo</div><div class="pace">9:40–9:50</div><div class="use">"Comfortably hard" blocks on Thursdays. Sustainable but focused.</div></div>
+      <div class="pace-row"><div class="name">Strides</div><div class="pace">20–30 sec fast</div><div class="use">Short, relaxed accelerations after easy runs. Full recovery between.</div></div>
+    </div>
+  </section>
+
+  <section id="rules">
+    <div class="eyebrow">Read before week one</div>
+    <h2>House Rules</h2>
+    <div class="rules">
+      <div class="rule"><h3>Run/walk is the plan, not a fallback</h3><p>"3:1" means run 3 minutes, walk 1 minute, repeat. After ~30 miles all year, the first six weeks are about tendons and joints catching up to her heart and lungs. Skipping ahead is how shins get angry.</p></div>
+      <div class="rule"><h3>Cutback weeks are sacred</h3><p>Every 3rd–4th week drops mileage on purpose (weeks 4, 9, 12, 15, 18, 21). That's when the body absorbs training. Don't add miles back in.</p></div>
+      <div class="rule"><h3>Summer heat = slower paces</h3><p>July–September, ignore the watch and run by feel. Go early, carry water on anything over 60 minutes, and expect easy pace to drift 30–60 sec slower. That's normal and fine.</p></div>
+      <div class="rule"><h3>Practice race-day fueling</h3><p>From week 16 on, take a gel (or chews) every 35–40 minutes on long runs and sip fluids throughout. Race morning is never the day to try something new.</p></div>
+      <div class="rule"><h3>Life happens — here's the priority</h3><p>If a week gets busy: protect the Sunday long run first, the Thursday quality run second. A missed easy run just disappears — never doubled up the next day.</p></div>
+      <div class="rule"><h3>Strength twice a week</h3><p>15–20 minutes on Monday and Friday rest days: squats, lunges, calf raises, glute bridges, planks. This is the cheapest injury insurance available.</p></div>
+    </div>
+  </section>
+
+  <section id="plan">
+    <div class="eyebrow">28 weeks · Jul 6, 2026 → Jan 17, 2027</div>
+    <h2>The Week-by-Week</h2>
+    <div id="phases"></div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="big">See you on Congress Ave.</div>
+  <div>Trust the plan · Run the mile you're in · 26.2 @ 10:06</div>
+</footer>
+
+<script>
+const PHASES = [
+  {
+    id:1, name:"Restart", weeks:"Weeks 1–6", color:"var(--phase1)",
+    desc:"Rebuild the habit with run/walk intervals, three to four days a week. By the end of this phase every run is continuous and 5 miles feels routine."
+  },
+  {
+    id:2, name:"Base", weeks:"Weeks 7–12", color:"var(--phase2)",
+    desc:"Steady aerobic mileage, four days a week. The Sunday long run grows to 9 miles and strides begin waking the legs up."
+  },
+  {
+    id:3, name:"Build", weeks:"Weeks 13–22", color:"var(--phase3)",
+    desc:"The heart of the plan. Thursday tempo and marathon-pace work sharpens fitness while long runs climb from 10 to 18 miles, with cutback weeks every third week."
+  },
+  {
+    id:4, name:"Peak & Taper", weeks:"Weeks 23–28", color:"var(--phase4)",
+    desc:"One 20-miler, one dress rehearsal at marathon pace, then three weeks of shrinking mileage so she arrives in Houston rested, sharp, and a little restless."
+  }
+];
+
+// days: Mon..Sun. type: r=rest, e=easy, q=quality, l=long, x=race
+const WEEKS = [
+ {n:1, p:1, d:"Jul 6–12", t:7.5, badge:null, days:[["Rest","r"],["2 mi run/walk 3:1","e"],["Rest","r"],["2.5 mi run/walk 3:1","e"],["Rest","r"],["Rest or 30-min walk","r"],["3 mi run/walk 4:1","l"]]},
+ {n:2, p:1, d:"Jul 13–19", t:8.5, badge:null, days:[["Rest","r"],["2.5 mi run/walk 5:1","e"],["Rest","r"],["2.5 mi run/walk 5:1","e"],["Rest","r"],["Rest or 30-min walk","r"],["3.5 mi run/walk 5:1","l"]]},
+ {n:3, p:1, d:"Jul 20–26", t:10, badge:null, days:[["Rest","r"],["3 mi easy (walk breaks OK)","e"],["Rest","r"],["3 mi easy","e"],["Rest","r"],["Rest","r"],["4 mi easy","l"]]},
+ {n:4, p:1, d:"Jul 27–Aug 2", t:8, badge:"Cutback", days:[["Rest","r"],["2.5 mi easy","e"],["Rest","r"],["2.5 mi easy","e"],["Rest","r"],["Rest","r"],["3 mi easy","l"]]},
+ {n:5, p:1, d:"Aug 3–9", t:12.5, badge:null, days:[["Rest","r"],["3 mi easy","e"],["2 mi easy","e"],["3 mi easy","e"],["Rest","r"],["Rest","r"],["4.5 mi easy","l"]]},
+ {n:6, p:1, d:"Aug 10–16", t:13.5, badge:null, days:[["Rest","r"],["3 mi easy","e"],["2.5 mi easy","e"],["3 mi easy","e"],["Rest","r"],["Rest","r"],["5 mi long","l"]]},
+ {n:7, p:2, d:"Aug 17–23", t:16, badge:null, days:[["Rest","r"],["3.5 mi easy","e"],["3 mi easy","e"],["3.5 mi easy","e"],["Rest","r"],["Rest","r"],["6 mi long","l"]]},
+ {n:8, p:2, d:"Aug 24–30", t:18, badge:null, days:[["Rest","r"],["4 mi easy","e"],["3 mi easy","e"],["4 mi easy","e"],["Rest","r"],["Rest","r"],["7 mi long","l"]]},
+ {n:9, p:2, d:"Aug 31–Sep 6", t:14, badge:"Cutback", days:[["Rest","r"],["3 mi easy","e"],["3 mi easy","e"],["3 mi easy","e"],["Rest","r"],["Rest","r"],["5 mi long","l"]]},
+ {n:10, p:2, d:"Sep 7–13", t:19, badge:null, days:[["Rest","r"],["4 mi easy","e"],["3 mi easy","e"],["4 mi easy + 4 strides","q"],["Rest","r"],["Rest","r"],["8 mi long","l"]]},
+ {n:11, p:2, d:"Sep 14–20", t:21, badge:null, days:[["Rest","r"],["4 mi easy","e"],["3.5 mi easy","e"],["4.5 mi easy + 6 strides","q"],["Rest","r"],["Rest","r"],["9 mi long","l"]]},
+ {n:12, p:2, d:"Sep 21–27", t:16, badge:"Cutback", days:[["Rest","r"],["3.5 mi easy","e"],["3 mi easy","e"],["3.5 mi easy + 4 strides","q"],["Rest","r"],["Rest","r"],["6 mi long","l"]]},
+ {n:13, p:3, d:"Sep 28–Oct 4", t:24, badge:null, days:[["Rest","r"],["4 mi easy","e"],["3 mi easy","e"],["5 mi w/ 2 mi tempo","q"],["Rest","r"],["2 mi easy","e"],["10 mi long","l"]]},
+ {n:14, p:3, d:"Oct 5–11", t:25.5, badge:null, days:[["Rest","r"],["4.5 mi easy","e"],["3 mi easy","e"],["5 mi w/ 3 mi tempo","q"],["Rest","r"],["2 mi easy","e"],["11 mi long","l"]]},
+ {n:15, p:3, d:"Oct 12–18", t:19, badge:"Cutback", days:[["Rest","r"],["4 mi easy","e"],["3 mi easy","e"],["4 mi easy + 4 strides","q"],["Rest","r"],["Rest","r"],["8 mi long","l"]]},
+ {n:16, p:3, d:"Oct 19–25", t:28, badge:"Start fueling practice", days:[["Rest","r"],["5 mi easy","e"],["3 mi easy","e"],["6 mi w/ 3 mi tempo","q"],["Rest","r"],["2 mi easy","e"],["12 mi long","l"]]},
+ {n:17, p:3, d:"Oct 26–Nov 1", t:30.5, badge:null, days:[["Rest","r"],["5 mi easy","e"],["3.5 mi easy","e"],["6 mi w/ 2×2 mi tempo","q"],["Rest","r"],["2 mi easy","e"],["14 mi long","l"]]},
+ {n:18, p:3, d:"Nov 2–8", t:21, badge:"Cutback", days:[["Rest","r"],["4 mi easy","e"],["3 mi easy","e"],["4 mi easy + 4 strides","q"],["Rest","r"],["Rest","r"],["10 mi long","l"]]},
+ {n:19, p:3, d:"Nov 9–15", t:32, badge:"MP work begins", days:[["Rest","r"],["5 mi easy","e"],["4 mi easy","e"],["6 mi w/ 3 mi @ MP","q"],["Rest","r"],["2 mi easy","e"],["15 mi long","l"]]},
+ {n:20, p:3, d:"Nov 16–22", t:34, badge:null, days:[["Rest","r"],["5 mi easy","e"],["4 mi easy","e"],["7 mi w/ 4 mi @ MP","q"],["Rest","r"],["2 mi easy","e"],["16 mi long","l"]]},
+ {n:21, p:3, d:"Nov 23–29", t:24, badge:"Cutback · Thanksgiving", days:[["Rest","r"],["4 mi easy","e"],["3 mi easy","e"],["5 mi easy (turkey trot?)","e"],["Rest","r"],["Rest","r"],["12 mi long","l"]]},
+ {n:22, p:3, d:"Nov 30–Dec 6", t:36, badge:null, days:[["Rest","r"],["5 mi easy","e"],["4 mi easy","e"],["7 mi w/ 2×2 mi tempo","q"],["Rest","r"],["2 mi easy","e"],["18 mi long","l"]]},
+ {n:23, p:4, d:"Dec 7–13", t:34, badge:"Dress rehearsal", days:[["Rest","r"],["5 mi easy","e"],["4 mi easy","e"],["7 mi w/ 5 mi @ MP","q"],["Rest","r"],["2 mi easy","e"],["16 mi, last 4 @ MP","l"]]},
+ {n:24, p:4, d:"Dec 14–20", t:38, badge:"Peak week", days:[["Rest","r"],["5 mi easy","e"],["4 mi easy","e"],["6 mi easy + 4 strides","q"],["Rest","r"],["3 mi easy","e"],["20 mi long","l"]]},
+ {n:25, p:4, d:"Dec 21–27", t:28, badge:"Taper begins", days:[["Rest","r"],["5 mi easy","e"],["3 mi easy","e"],["6 mi w/ 3 mi @ MP","q"],["Rest","r"],["Rest","r"],["14 mi long","l"]]},
+ {n:26, p:4, d:"Dec 28–Jan 3", t:22, badge:"Taper", days:[["Rest","r"],["4 mi easy","e"],["3 mi easy","e"],["5 mi w/ 2 mi @ MP","q"],["Rest","r"],["Rest","r"],["10 mi long","l"]]},
+ {n:27, p:4, d:"Jan 4–10", t:16, badge:"Taper", days:[["Rest","r"],["4 mi easy","e"],["Rest","r"],["4 mi easy + 4 strides","q"],["Rest","r"],["Rest","r"],["8 mi w/ 2 @ MP","l"]]},
+ {n:28, p:4, d:"Jan 11–17", t:6.5, badge:"Race week", days:[["Rest","r"],["3 mi easy + 4 strides","e"],["Rest","r"],["2 mi easy","e"],["Rest","r"],["1.5 mi shakeout","e"],["RACE DAY · 26.2 @ 10:06","x"]]}
+];
+
+const DOW = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+const MAX_MILES = 38;
+
+// Build skyline
+const skyline = document.getElementById("skyline");
+WEEKS.forEach(w => {
+  const phase = PHASES.find(p => p.id === w.p);
+  const btn = document.createElement("button");
+  const miles = w.n === 28 ? 32.7 : w.t; // race week incl. 26.2
+  btn.style.height = Math.max(8, Math.round((miles / MAX_MILES) * 140)) + "px";
+  btn.style.background = phase.color;
+  btn.setAttribute("aria-label", `Week ${w.n}, ${w.t} miles. Jump to week ${w.n}.`);
+  btn.innerHTML = `<span class="tip">W${w.n} · ${w.t} mi</span>`;
+  btn.addEventListener("click", () => {
+    document.getElementById("week-" + w.n).scrollIntoView({behavior:"smooth", block:"start"});
+  });
+  skyline.appendChild(btn);
+});
+
+// Build phases + week cards
+const phasesEl = document.getElementById("phases");
+PHASES.forEach(phase => {
+  const ph = document.createElement("div");
+  ph.innerHTML = `
+    <div class="phase-header">
+      <span class="tag" style="background:${phase.color}">Phase ${phase.id} · ${phase.weeks}</span>
+      <h3>${phase.name}</h3>
+    </div>
+    <p class="phase-desc">${phase.desc}</p>`;
+  WEEKS.filter(w => w.p === phase.id).forEach(w => {
+    const card = document.createElement("div");
+    card.className = "week";
+    card.id = "week-" + w.n;
+    card.style.borderLeftColor = phase.color;
+    const badge = w.badge ? `<span class="badge">${w.badge}</span>` : "";
+    const totalLabel = w.n === 28 ? `${w.t} mi + 26.2` : `${w.t} mi`;
+    const days = w.days.map((day, i) => {
+      const cls = {r:"rest", e:"", q:"quality", l:"long", x:"race"}[day[1]];
+      return `<div class="day ${cls}"><div class="dow">${DOW[i]}</div><div class="task">${day[0]}</div></div>`;
+    }).join("");
+    card.innerHTML = `
+      <div class="week-head">
+        <div class="left"><span class="wk">Week ${w.n}</span><span class="dates">${w.d}</span>${badge}</div>
+        <span class="total">${totalLabel}</span>
+      </div>
+      <div class="day-grid">${days}</div>`;
+    ph.appendChild(card);
+  });
+  phasesEl.appendChild(ph);
+});
+</script>
+</body>
+</html>
